@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promociones</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <img src="img/6DEA33BC-79CE-47AB-A66C-D30270BB5A7A_1_201_a.jpeg" alt="logo" class="logo">
+
+      <label class="labe_hamburguesa" for="menu_hamburguesa">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="list_icon" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+        </svg>
+      </label>
+
+      <input class="menu_hamburguesa" type="checkbox" id="menu_hamburguesa">
+
+      <ul class="ul_links">
+        <li class="li_links"><a href="index.html" class="link">Inicio</a></li>
+        <li class="li_links"><a href="nosotros.html" class="link">Nosotros</a></li>
+        <li class="li_links"><a href="productos.html" class="link">Productos</a></li>
+        <li class="li_links"><a href="contacto.html" class="link">Contacto</a></li>      
+        <li class="li_links"><a href="promociones.html" class="link">Promociones</a></li>      
+
+      </ul>
+    </nav>
+  </header>
+
+  <main class="productos">
+    <h1>Promociones exclusivas</h1>
+  <!-- PROMO 1: 50% en el segundo producto -->
+  <section class="promo-card">
+    <img src="img/c57d1c36-cab1-4283-81e4-68f928b6cb91.jpg" alt="Promo Frascos" class="promo-img">
+    <h2>Llevá 2 productos y obtené 50% en el segundo</h2>
+    <p>Elegí los productos y calculá tu ahorro automáticamente.</p>
+
+    <form class="promo-form" id="promo1">
+      <label for="producto1">Producto:</label>
+      <select name="producto1" id="producto1">
+        <option value="frasco3000cc" data-precio="31000">Frasco 3000cc - $31.000</option>
+        <option value="frasco1500cc" data-precio="19000">Frasco 1500cc - 19.000</option>
+        <option value="frasco800cc" data-precio="16500">Frasco 800cc - 16.500</option>
+        <option value="especieros" data-precio="8400">Especieros 250cc - $8.400</option>
+        <option value="botella1l" data-precio="12000">Botella 1L - $12.000</option>
+        <option value="botellon1900" data-precio="15000">Botellon 1900cc - $15.000</option>
+        <option value="dispenser500cc" data-precio="8400">Dispenser 500cc - $8.400</option>
+        <option value="dispenser250cc" data-precio="8400">Dispenser 250cc - $6.900</option>
+      </select>
+
+      <label for="cantidad1">Cantidad:</label>
+      <input type="number" id="cantidad1" name="cantidad1" min="1" value="1">
+
+      <button type="button" onclick="calcularPromo1()">Calcular</button>
+    </form>
+
+    <div class="resultado" id="resultado1">
+      <p>Total sin descuento: $<span id="sinDescuento1">0</span></p>
+      <p>Descuento aplicado: $<span id="descuento1">0</span></p>
+      <p><strong>Total final: $<span id="totalFinal1">0</span></strong></p>
+    </div>
+  </section>
+
+  <!-- PROMO 2: 3x2 en productos seleccionados -->
+  <section class="promo-card">
+    <img src="img/3671351c-3398-4c53-b906-e6d21b5321ce.jpg" alt="Promo Cocina" class="promo-img">
+    <h2>3x2 en productos seleccionados</h2>
+    <p>Llevás 3, ¡pagás 2! Elegí qué llevar y calculá el ahorro.</p>
+
+    <form class="promo-form" id="promo2">
+      <label for="producto2">Producto:</label>
+      <select name="producto2" id="producto2">
+        <option value="bolsitamilusos" data-precio="11500">Bolsita mil usos - $11.500</option>
+        <option value="cubrebotellas" data-precio="11700">Cubre botellas - $11.700</option>
+        <option value="repasador" data-precio="8400">Repasador - $8.400</option>
+        <option value="flordetela" data-precio="6000">Flor de tela - $6.000</option>
+        <option value="servilletero" data-precio="4600">Servilletero - $4.600</option>
+
+      </select>
+
+      <label for="cantidad2">Cantidad:</label>
+      <input type="number" id="cantidad2" name="cantidad2" min="1" value="1">
+
+      <button type="button" onclick="calcularPromo2()">Calcular</button>
+    </form>
+
+    <div class="resultado" id="resultado2">
+      <p>Total sin descuento: $<span id="sinDescuento2">0</span></p>
+      <p>Descuento aplicado: $<span id="descuento2">0</span></p>
+      <p><strong>Total final: $<span id="totalFinal2">0</span></strong></p>
+    </div>
+  </section>
+
+  <!-- PROMO 3: 10% off en compras mayores a $30.000 -->
+  <section class="promo-card">
+    <img src="img/6f9964a3-d512-4111-a0b3-7412bbfefafc.jpg" alt="Promo Set Grande" class="promo-img">
+    <h2>10% de descuento en sets superiores a $30.000</h2>
+    <p>Sumá sets al carrito y si supera $30.000, tenés 10% OFF.</p>
+
+    <form class="promo-form" id="promo3">
+      <label for="producto3">Set:</label>
+      <select name="producto3" id="producto3">
+        <option value="setLaundry" data-precio="31000">Set Laundry - $31.000</option>
+        <option value="setBath" data-precio="35000">Set Bath - $35.000</option>
+        <option value="setespecieros" data-precio="40000">Set Especieros - $40.000</option>
+        <option value="setfuente" data-precio="30000">Set Fuentes - $30.000</option>
+        <option value="setcocina" data-precio="33000">Set Cocina - $33.000</option>
+
+
+      </select>
+
+      <label for="cantidad3">Cantidad:</label>
+      <input type="number" id="cantidad3" name="cantidad3" min="1" value="1">
+
+      <button type="button" onclick="calcularPromo3()">Calcular</button>
+    </form>
+
+    <div class="resultado" id="resultado3">
+      <p>Total sin descuento: $<span id="sinDescuento3">0</span></p>
+      <p>Descuento aplicado: $<span id="descuento3">0</span></p>
+      <p><strong>Total final: $<span id="totalFinal3">0</span></strong></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/6DEA33BC-79CE-47AB-A66C-D30270BB5A7A_1_201_a.jpeg" alt="Logo Fill Complementos" width="80">
+      </div>
+
+      <div class="footer-info">
+        <p>&copy; 2025 Fill Complementos - Todos los derechos reservados</p>
+        <p>Dirección: Local 23, Galería Central, Salta Capital</p>
+        <p>Tel: 387-549-2807 | Mail: fillcomplementos@gmail.com</p>
+      </div>
+
+      <div class="footer-redes">
+        <a href="https://www.instagram.com/fill.complementos" target="_blank">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <script src="promociones.js"></script>
+</body>
+</html>
